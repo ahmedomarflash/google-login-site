@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign In Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 95%;
+      padding: 10px;
+      background: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover {
+      background: #3367d6;
+    }
+    #googleBtn {
+      background: white;
+      color: black;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Sign In</button>
+    <button onclick="signup()">Sign Up</button>
+    <hr>
+    <button id="googleBtn" onclick="googleSignIn()">Sign in with Google</button>
+    <p id="message"></p>
+  </div>
+
+  <!-- Firebase App (Core SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBFFrmRHo4ltyUe8S_M9-V2KqZPGL_Lsy8",
+      authDomain: "sign-in-project-c4420.firebaseapp.com",
+      projectId: "sign-in-project-c4420",
+      storageBucket: "sign-in-project-c4420.firebasestorage.app",
+      messagingSenderId: "1025112741697",
+      appId: "1:1025112741697:web:187d679c6fbd9ee62633c0",
+      measurementId: "G-NYZGWJ66Q2"
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => document.getElementById("message").innerText = "Logged in successfully!")
+        .catch(err => document.getElementById("message").innerText = err.message);
+    }
+
+    function signup() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      auth.createUserWithEmailAndPassword(email, password)
+        .then(() => document.getElementById("message").innerText = "Account created!")
+        .catch(err => document.getElementById("message").innerText = err.message);
+    }
+
+    function googleSignIn() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then(() => document.getElementById("message").innerText = "Google login successful!")
+        .catch(err => document.getElementById("message").innerText = err.message);
+    }
+  </script>
+</body>
+</html>
